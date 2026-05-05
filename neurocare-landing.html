@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NeuroCare — Bolalar Rivojlanish Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1f3c;
+  --blue:#1a4b8c;
+  --teal:#0e9f8e;
+  --teal-light:#12c4b0;
+  --cream:#f7f3ee;
+  --warm:#f0e9df;
+  --gold:#e8a838;
+  --text:#1a1a2e;
+  --muted:#6b7a99;
+  --white:#ffffff;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(247,243,238,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,0,0,0.06)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);font-weight:400}
+.nav-right{display:flex;align-items:center;gap:24px}
+.lang-toggle{display:flex;background:var(--warm);border-radius:24px;padding:3px;border:1px solid rgba(0,0,0,0.1)}
+.lang-btn{padding:5px 14px;border-radius:20px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;transition:all 0.2s;background:transparent;color:var(--muted)}
+.lang-btn.active{background:var(--navy);color:white}
+.nav-cta{background:var(--teal);color:white;padding:10px 22px;border-radius:24px;font-size:14px;font-weight:500;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.nav-cta:hover{background:var(--teal-light);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d1f3c 0%,#1a4b8c 50%,#0e9f8e 100%);z-index:0}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.08) 1px,transparent 1px);background-size:32px 32px;z-index:1}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:70vw;height:70vw;background:radial-gradient(circle,rgba(14,159,142,0.25) 0%,transparent 65%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);padding:8px 16px;border-radius:24px;font-size:13px;font-weight:500;margin-bottom:32px;backdrop-filter:blur(8px)}
+.hero-badge span{width:8px;height:8px;background:var(--teal-light);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.6rem,5.5vw,4.2rem);line-height:1.15;color:white;margin-bottom:24px;font-weight:400}
+.hero h1 em{color:var(--teal-light);font-style:italic}
+.hero p{font-size:1.15rem;line-height:1.7;color:rgba(255,255,255,0.72);margin-bottom:40px;max-width:520px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--teal);color:white;padding:14px 32px;border-radius:32px;font-size:15px;font-weight:500;text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--teal-light);transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,159,142,0.4)}
+.btn-secondary{background:transparent;color:white;padding:14px 32px;border-radius:32px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid rgba(255,255,255,0.35);transition:all 0.25s;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.6)}
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:2;display:flex;gap:16px;align-items:center}
+@media(max-width:900px){.hero-visual{display:none}}
+
+/* FLOATING CARDS */
+.float-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:20px;min-width:220px}
+.float-card:nth-child(2){margin-top:48px}
+.float-card-icon{font-size:28px;margin-bottom:10px}
+.float-card-title{color:white;font-weight:600;font-size:14px;margin-bottom:4px}
+.float-card-sub{color:rgba(255,255,255,0.6);font-size:12px}
+.float-stat{color:var(--teal-light);font-size:28px;font-weight:700;margin-top:10px}
+
+/* STATS BAR */
+.stats-bar{background:var(--navy);padding:40px 5%}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:700px){.stats-inner{grid-template-columns:repeat(2,1fr)}}
+.stat-item{text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2.4rem;color:var(--teal-light);font-weight:400}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{display:inline-block;background:rgba(14,159,142,0.12);color:var(--teal);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:20px}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,3rem);line-height:1.2;color:var(--navy);margin-bottom:16px;font-weight:400}
+.section-sub{font-size:1.05rem;color:var(--muted);line-height:1.7;max-width:560px}
+
+/* PROBLEM */
+.problem{background:var(--warm)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:48px}
+@media(max-width:768px){.problem-grid{grid-template-columns:1fr}}
+.problem-items{display:flex;flex-direction:column;gap:20px}
+.problem-item{display:flex;gap:16px;padding:20px;background:white;border-radius:var(--r);border-left:3px solid #e85555}
+.problem-item-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+.problem-item h4{font-weight:600;font-size:15px;margin-bottom:4px;color:var(--navy)}
+.problem-item p{font-size:14px;color:var(--muted);line-height:1.6}
+.solution-box{background:var(--navy);border-radius:24px;padding:36px;color:white}
+.solution-box h3{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:16px;color:var(--teal-light);font-weight:400}
+.solution-box p{color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:24px}
+.solution-checks{display:flex;flex-direction:column;gap:12px}
+.check-item{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.85)}
+.check-icon{width:22px;height:22px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+
+/* APPS */
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:768px){.apps-grid{grid-template-columns:1fr}}
+.app-card{border-radius:24px;padding:32px;position:relative;overflow:hidden;transition:transform 0.25s}
+.app-card:hover{transform:translateY(-6px)}
+.app-card.doctor{background:var(--navy)}
+.app-card.parent{background:linear-gradient(135deg,#1a6b5c,#0e9f8e)}
+.app-card.child{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.app-card-icon{font-size:40px;margin-bottom:20px;display:block}
+.app-card h3{font-family:'DM Serif Display',serif;font-size:1.5rem;color:white;margin-bottom:12px;font-weight:400}
+.app-card p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:20px}
+.app-features{display:flex;flex-direction:column;gap:8px}
+.app-feature{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.85)}
+.app-feature::before{content:'→';color:rgba(255,255,255,0.5)}
+.app-badge{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.15);color:white;font-size:11px;font-weight:600;padding:5px 10px;border-radius:12px;letter-spacing:0.05em}
+
+/* AI */
+.ai-section{background:linear-gradient(135deg,var(--navy) 0%,#1a4b8c 100%)}
+.ai-section .section-title{color:white}
+.ai-section .section-sub{color:rgba(255,255,255,0.6)}
+.ai-section .section-tag{background:rgba(14,159,142,0.2);color:var(--teal-light)}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+@media(max-width:768px){.ai-grid{grid-template-columns:1fr}}
+.ai-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px;transition:all 0.25s}
+.ai-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-4px)}
+.ai-card-icon{width:48px;height:48px;background:rgba(14,159,142,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+.ai-card h4{color:white;font-weight:600;margin-bottom:8px}
+.ai-card p{color:rgba(255,255,255,0.6);font-size:14px;line-height:1.6}
+
+/* HOW */
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;position:relative}
+@media(max-width:768px){.how-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.how-steps{grid-template-columns:1fr}}
+.how-line{position:absolute;top:30px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:0}
+@media(max-width:768px){.how-line{display:none}}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:60px;height:60px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--teal-light);margin:0 auto 16px;border:3px solid var(--teal)}
+.step h4{font-weight:600;font-size:15px;margin-bottom:8px;color:var(--navy)}
+.step p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* PRICING */
+.pricing{background:var(--warm)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{background:white;border-radius:24px;padding:32px;border:2px solid transparent;transition:all 0.25s}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1)}
+.price-card.featured{border-color:var(--teal);background:var(--navy);color:white}
+.price-card.featured .price-name{color:var(--teal-light)}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.6)}
+.price-card.featured .price-feature{color:rgba(255,255,255,0.85)}
+.price-card.featured .price-feature::before{color:var(--teal-light)}
+.popular-badge{background:var(--teal);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:16px;letter-spacing:0.05em}
+.price-name{font-size:20px;font-weight:700;margin-bottom:8px;color:var(--navy)}
+.price-amount{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--navy);margin-bottom:4px;line-height:1}
+.price-amount span{font-size:1rem;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--muted)}
+.price-desc{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-feature{font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px}
+.price-feature::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0}
+.price-btn{width:100%;padding:12px;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;border:none;font-family:'DM Sans',sans-serif}
+.price-btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.price-btn.outline:hover{background:var(--navy);color:white}
+.price-btn.solid{background:var(--teal);color:white}
+.price-btn.solid:hover{background:var(--teal-light)}
+.price-btn.white{background:white;color:var(--navy)}
+.price-btn.white:hover{background:var(--cream)}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:768px){.test-grid{grid-template-columns:1fr}}
+.test-card{background:white;border-radius:20px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.06)}
+.test-stars{color:var(--gold);font-size:16px;margin-bottom:14px}
+.test-text{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:20px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.test-name{font-weight:600;font-size:14px}
+.test-role{font-size:12px;color:var(--muted)}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);text-align:center;padding:100px 5%}
+.cta-section h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);color:white;margin-bottom:20px;font-weight:400}
+.cta-section p{color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-input{flex:1;min-width:220px;padding:14px 20px;border-radius:32px;border:none;font-size:15px;font-family:'DM Sans',sans-serif;outline:none}
+.cta-submit{background:var(--navy);color:white;padding:14px 28px;border-radius:32px;border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap}
+.cta-submit:hover{background:#0a1628;transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:var(--navy);padding:60px 5% 30px;color:rgba(255,255,255,0.6)}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:768px){.footer-top{grid-template-columns:1fr 1fr}}
+.footer-brand p{font-size:14px;line-height:1.7;margin-top:12px;color:rgba(255,255,255,0.5)}
+.footer-col h5{color:white;font-weight:600;font-size:14px;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,0.5);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color 0.2s}
+.footer-col a:hover{color:var(--teal-light)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom p{font-size:13px}
+
+/* LANG */
+[data-lang="uz"].hidden,[data-lang="en"].hidden{display:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animate{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.animate.visible{opacity:1;transform:translateY(0)}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.5);font-size:12px;letter-spacing:0.1em}
+.scroll-arrow{width:24px;height:24px;border-right:2px solid rgba(255,255,255,0.4);border-bottom:2px solid rgba(255,255,255,0.4);transform:rotate(45deg);animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">🧠</div>
+    <span class="logo-text">NeuroCare</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <a class="nav-cta" href="https://neurocere-mvp.vercel.app" target="_blank">
+      <span data-lang="uz">Kirish</span>
+      <span data-lang="en" class="hidden">Login</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>
+      <span data-lang="uz">MVP tayyor — Beta versiya</span>
+      <span data-lang="en" class="hidden">MVP Ready — Beta Version</span>
+    </div>
+    <h1 data-lang="uz">Bolangiz rivojlanishini <em>kuzating</em> va qo'llab-quvvatlang</h1>
+    <h1 data-lang="en" class="hidden">Track and support your child's <em>development</em> journey</h1>
+    <p data-lang="uz">NeuroCare — autizm, ZRR, ZPRR va SDVG bo'lgan bolalar uchun doktorlar, ota-onalar va maxsus o'yinlarni birlashtirgan kompleks AI platforma.</p>
+    <p data-lang="en" class="hidden">NeuroCare — an AI-powered platform connecting doctors, parents and adaptive games for children with autism, speech delays and developmental challenges.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://neurocere-mvp.vercel.app" target="_blank">
+        <span data-lang="uz">🚀 Bepul sinab ko'ring</span>
+        <span data-lang="en" class="hidden">🚀 Try for free</span>
+      </a>
+      <a class="btn-secondary" href="#how">
+        <span data-lang="uz">Qanday ishlaydi?</span>
+        <span data-lang="en" class="hidden">How it works?</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="float-card-icon">📊</div>
+      <div class="float-card-title" data-lang="uz">AI Tahlil</div>
+      <div class="float-card-title hidden" data-lang="en">AI Analysis</div>
+      <div class="float-card-sub" data-lang="uz">Aziz Karimov</div>
+      <div class="float-card-sub hidden" data-lang="en">Real-time insights</div>
+      <div class="float-stat">+23%</div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-icon">🎮</div>
+      <div class="float-card-title" data-lang="uz">Bugungi o'yin</div>
+      <div class="float-card-title hidden" data-lang="en">Today's game</div>
+      <div class="float-card-sub" data-lang="uz">So'z topish</div>
+      <div class="float-card-sub hidden" data-lang="en">Word matching</div>
+      <div class="float-stat">⭐ 85%</div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">150K+</div>
+      <div class="stat-label" data-lang="uz">O'zbekistonda ZRR bolalar</div>
+      <div class="stat-label hidden" data-lang="en">Children with speech delays in UZ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label" data-lang="uz">Ilova bitta tizimda</div>
+      <div class="stat-label hidden" data-lang="en">Apps in one system</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">AI</div>
+      <div class="stat-label" data-lang="uz">Claude API integratsiya</div>
+      <div class="stat-label hidden" data-lang="en">Claude API powered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label" data-lang="uz">Ota-ona yordamchisi</div>
+      <div class="stat-label hidden" data-lang="en">Parent AI assistant</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem animate" id="problem">
+  <div class="section-inner">
+    <div class="section-tag" data-lang="uz">Muammo</div>
+    <div class="section-tag hidden" data-lang="en">Problem</div>
+    <h2 class="section-title" data-lang="uz">Hozir nima yomon?</h2>
+    <h2 class="section-title hidden" data-lang="en">What's broken today?</h2>
+    <div class="problem-grid">
+      <div class="problem-items">
+        <div class="problem-item">
+          <div class="problem-item-icon">📞</div>
+          <div>
+            <h4 data-lang="uz">Tarqoq muloqot</h4>
+            <h4 class="hidden" data-lang="en">Scattered communication</h4>
+            <p data-lang="uz">Doktor, ota-ona va terapevt o'rtasida xabarlar telefon, qog'oz va xotira orqali — hech qanday tizim yo'q.</p>
+            <p class="hidden" data-lang="en">Doctors, parents and therapists communicate via phone, paper and memory — no unified system.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-item-icon">📋</div>
+          <div>
+            <h4 data-lang="uz">Hisobotlar yo'qoladi</h4>
+            <h4 class="hidden" data-lang="en">Reports get lost</h4>
+            <p data-lang="uz">Ota-onalar bola haqida qimmatli ma'lumotlarni yozib bermaydi yoki doktor ko'rmaydi.</p>
+            <p class="hidden" data-lang="en">Parents have valuable observations that never reach the doctor in a structured way.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-item-icon">🎯</div>
+          <div>
+            <h4 data-lang="uz">Mashqlar uyda yo'q</h4>
+            <h4 class="hidden" data-lang="en">No at-home practice</h4>
+            <p data-lang="uz">Sessiyalar haftada 1-2 marta. Qolgan vaqtda bola uchun maxsus, moslashtirilgan mashqlar yo'q.</p>
+            <p class="hidden" data-lang="en">Sessions happen 1-2x per week. No specialized adaptive exercises for the other days.</p>
+          </div>
+        </div>
+      </div>
+      <div class="solution-box">
+        <h3 data-lang="uz">NeuroCare yechim beradi</h3>
+        <h3 class="hidden" data-lang="en">NeuroCare solves this</h3>
+        <p data-lang="uz">Bitta platforma — doktor, ota-ona va bola o'rtasida real vaqtda ma'lumot almashish, AI tahlil va adaptiv o'yinlar.</p>
+        <p class="hidden" data-lang="en">One platform — real-time data sharing between doctor, parent and child, AI analysis and adaptive games.</p>
+        <div class="solution-checks">
+          <div class="check-item"><div class="check-icon">✓</div><span data-lang="uz">Kunlik hisobotlar doktorga avtomatik</span><span class="hidden" data-lang="en">Daily reports auto-delivered to doctor</span></div>
+          <div class="check-item"><div class="check-icon">✓</div><span data-lang="uz">AI hisobotni tahlil qiladi</span><span class="hidden" data-lang="en">AI analyzes every report</span></div>
+          <div class="check-item"><div class="check-icon">✓</div><span data-lang="uz">Bola uchun o'yinlar darajaga moslashadi</span><span class="hidden" data-lang="en">Games adapt to child's level</span></div>
+          <div class="check-item"><div class="check-icon">✓</div><span data-lang="uz">Doktor va ota-ona real vaqtda chat</span><span class="hidden" data-lang="en">Doctor-parent real-time chat</span></div>
+          <div class="check-item"><div class="check-icon">✓</div><span data-lang="uz">Rivojlanish grafigi va statistika</span><span class="hidden" data-lang="en">Progress graphs and statistics</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPS -->
+<section class="animate" id="product">
+  <div class="section-inner">
+    <div class="section-tag" data-lang="uz">Mahsulot</div>
+    <div class="section-tag hidden" data-lang="en">Product</div>
+    <h2 class="section-title" data-lang="uz">3 ta ilova, bitta tizim</h2>
+    <h2 class="section-title hidden" data-lang="en">3 apps, one unified system</h2>
+    <p class="section-sub" data-lang="uz">Har bir foydalanuvchi uchun maxsus interfeys — lekin barchasi bitta ma'lumotlar bazasiga ulangan.</p>
+    <p class="section-sub hidden" data-lang="en">Specialized interface for each user — all connected to one shared database.</p>
+    <div class="apps-grid">
+      <div class="app-card doctor">
+        <div class="app-badge">Web</div>
+        <span class="app-card-icon">🩺</span>
+        <h3 data-lang="uz">Doktor Panel</h3>
+        <h3 class="hidden" data-lang="en">Doctor Panel</h3>
+        <p data-lang="uz">Barcha bemorlarni kuzatish, davolash rejasi tuzish va AI tahlillarni ko'rish.</p>
+        <p class="hidden" data-lang="en">Monitor all patients, create treatment plans and view AI-powered analysis.</p>
+        <div class="app-features">
+          <div class="app-feature" data-lang="uz">Bemor profili va tashxis</div>
+          <div class="app-feature hidden" data-lang="en">Patient profiles & diagnosis</div>
+          <div class="app-feature" data-lang="uz">Ota-ona hisobotlari tahlili</div>
+          <div class="app-feature hidden" data-lang="en">Parent report analysis</div>
+          <div class="app-feature" data-lang="uz">Sessiyalar jadvali</div>
+          <div class="app-feature hidden" data-lang="en">Session scheduling</div>
+          <div class="app-feature" data-lang="uz">AI klinik tavsiyalar</div>
+          <div class="app-feature hidden" data-lang="en">AI clinical recommendations</div>
+        </div>
+      </div>
+      <div class="app-card parent">
+        <div class="app-badge">Web</div>
+        <span class="app-card-icon">👨‍👩‍👧</span>
+        <h3 data-lang="uz">Ota-ona Panel</h3>
+        <h3 class="hidden" data-lang="en">Parent Panel</h3>
+        <p data-lang="uz">Kunlik hisobot yuborish, rivojlanishni kuzatish va doktor bilan muloqot.</p>
+        <p class="hidden" data-lang="en">Send daily reports, track progress and communicate with the doctor.</p>
+        <div class="app-features">
+          <div class="app-feature" data-lang="uz">Kunlik hisobot (5 daqiqa)</div>
+          <div class="app-feature hidden" data-lang="en">Daily report (5 minutes)</div>
+          <div class="app-feature" data-lang="uz">Rivojlanish grafigi</div>
+          <div class="app-feature hidden" data-lang="en">Development progress chart</div>
+          <div class="app-feature" data-lang="uz">Doktor bilan chat</div>
+          <div class="app-feature hidden" data-lang="en">Chat with doctor</div>
+          <div class="app-feature" data-lang="uz">AI chatbot 24/7</div>
+          <div class="app-feature hidden" data-lang="en">AI chatbot 24/7</div>
+        </div>
+      </div>
+      <div class="app-card child">
+        <div class="app-badge">Tablet</div>
+        <span class="app-card-icon">🎮</span>
+        <h3 data-lang="uz">Bola O'yinlari</h3>
+        <h3 class="hidden" data-lang="en">Child Games</h3>
+        <p data-lang="uz">Bolalar uchun maxsus ishlab chiqilgan adaptiv o'yinlar va rivojlanish mashqlari.</p>
+        <p class="hidden" data-lang="en">Specially designed adaptive games and developmental exercises for children.</p>
+        <div class="app-features">
+          <div class="app-feature" data-lang="uz">So'z topish o'yini</div>
+          <div class="app-feature hidden" data-lang="en">Word matching game</div>
+          <div class="app-feature" data-lang="uz">Xotira o'yini</div>
+          <div class="app-feature hidden" data-lang="en">Memory game</div>
+          <div class="app-feature" data-lang="uz">Saralash o'yini</div>
+          <div class="app-feature hidden" data-lang="en">Sorting game</div>
+          <div class="app-feature" data-lang="uz">AI darajani moslashtiradi</div>
+          <div class="app-feature hidden" data-lang="en">AI adapts difficulty level</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="ai-section animate">
+  <div class="section-inner">
+    <div class="section-tag">AI</div>
+    <h2 class="section-title" data-lang="uz">Sun'iy intellekt — har qadamda</h2>
+    <h2 class="section-title hidden" data-lang="en">Artificial Intelligence — at every step</h2>
+    <p class="section-sub" data-lang="uz">Claude AI (Anthropic) texnologiyasi asosida qurilgan 3 ta AI modul.</p>
+    <p class="section-sub hidden" data-lang="en">3 AI modules powered by Claude AI (Anthropic) technology.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-icon">📊</div>
+        <h4 data-lang="uz">Hisobot Tahlili</h4>
+        <h4 class="hidden" data-lang="en">Report Analysis</h4>
+        <p data-lang="uz">Har bir ota-ona hisoboti Claude AI tomonidan tahlil qilinadi va doktorga qisqacha xulosa beriladi.</p>
+        <p class="hidden" data-lang="en">Each parent report is analyzed by Claude AI, providing doctors with concise summaries and insights.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon">💬</div>
+        <h4 data-lang="uz">Ota-ona Chatbot</h4>
+        <h4 class="hidden" data-lang="en">Parent Chatbot</h4>
+        <p data-lang="uz">24/7 savol-javob. Ota-onalar istalgan vaqt bolasi haqida savol berishi mumkin — O'zbek tilida.</p>
+        <p class="hidden" data-lang="en">24/7 Q&A. Parents can ask questions about their child's development anytime, in Uzbek.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon">🎮</div>
+        <h4 data-lang="uz">Adaptiv O'yinlar</h4>
+        <h4 class="hidden" data-lang="en">Adaptive Games</h4>
+        <p data-lang="uz">Bola natijalariga qarab o'yin qiyinligi avtomatik moslashadi. 80% → qiyinroq, 50% dan past → osonroq.</p>
+        <p class="hidden" data-lang="en">Game difficulty auto-adjusts based on results. 80%+ → harder, below 50% → easier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="animate" id="how">
+  <div class="section-inner">
+    <div class="section-tag" data-lang="uz">Jarayon</div>
+    <div class="section-tag hidden" data-lang="en">Process</div>
+    <h2 class="section-title" data-lang="uz">Qanday ishlaydi?</h2>
+    <h2 class="section-title hidden" data-lang="en">How does it work?</h2>
+    <div class="how-steps">
+      <div class="how-line"></div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4 data-lang="uz">Ro'yxatdan o'tish</h4>
+        <h4 class="hidden" data-lang="en">Registration</h4>
+        <p data-lang="uz">Klinika tizimga qo'shiladi. Doktor va ota-onalar taklif oladi.</p>
+        <p class="hidden" data-lang="en">Clinic joins the platform. Doctors and parents receive invitations.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4 data-lang="uz">Bola profili</h4>
+        <h4 class="hidden" data-lang="en">Child Profile</h4>
+        <p data-lang="uz">Doktor bola profilini yaratadi, tashxis va davolash rejasini kiritadi.</p>
+        <p class="hidden" data-lang="en">Doctor creates child profile with diagnosis and treatment plan.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4 data-lang="uz">Kunlik kuzatuv</h4>
+        <h4 class="hidden" data-lang="en">Daily Monitoring</h4>
+        <p data-lang="uz">Ota-ona hisobot yuboradi, bola o'yin o'ynaydi, AI tahlil qiladi.</p>
+        <p class="hidden" data-lang="en">Parent sends reports, child plays games, AI analyzes everything.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4 data-lang="uz">Rivojlanish</h4>
+        <h4 class="hidden" data-lang="en">Growth</h4>
+        <p data-lang="uz">Doktor real vaqtda dinamikani ko'rib, davolash rejasini moslaydi.</p>
+        <p class="hidden" data-lang="en">Doctor sees real-time dynamics and adjusts the treatment plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing animate" id="pricing">
+  <div class="section-inner">
+    <div class="section-tag" data-lang="uz">Narxlar</div>
+    <div class="section-tag hidden" data-lang="en">Pricing</div>
+    <h2 class="section-title" data-lang="uz">Shifoxonangiz uchun reja tanlang</h2>
+    <h2 class="section-title hidden" data-lang="en">Choose a plan for your clinic</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name" data-lang="uz">Starter</div>
+        <div class="price-name hidden" data-lang="en">Starter</div>
+        <div class="price-amount">$0<span data-lang="uz">/oy</span><span class="hidden" data-lang="en">/mo</span></div>
+        <div class="price-desc" data-lang="uz">30 kunlik bepul sinov</div>
+        <div class="price-desc hidden" data-lang="en">30-day free trial</div>
+        <ul class="price-features">
+          <li class="price-feature" data-lang="uz">5 ta doktor</li>
+          <li class="price-feature hidden" data-lang="en">5 doctors</li>
+          <li class="price-feature" data-lang="uz">50 ta bemor</li>
+          <li class="price-feature hidden" data-lang="en">50 patients</li>
+          <li class="price-feature" data-lang="uz">Asosiy funksiyalar</li>
+          <li class="price-feature hidden" data-lang="en">Basic features</li>
+          <li class="price-feature" data-lang="uz">AI chatbot</li>
+          <li class="price-feature hidden" data-lang="en">AI chatbot</li>
+        </ul>
+        <button class="price-btn outline" data-lang="uz">Boshlash</button>
+        <button class="price-btn outline hidden" data-lang="en">Get started</button>
+      </div>
+      <div class="price-card featured">
+        <div class="popular-badge" data-lang="uz">MASHHUR</div>
+        <div class="popular-badge hidden" data-lang="en">POPULAR</div>
+        <div class="price-name">Standard</div>
+        <div class="price-amount" style="color:var(--teal-light)">$49<span style="color:rgba(255,255,255,0.5)" data-lang="uz">/oy</span><span style="color:rgba(255,255,255,0.5)" class="hidden" data-lang="en">/mo</span></div>
+        <div class="price-desc" data-lang="uz">Kichik va o'rta klinikalar uchun</div>
+        <div class="price-desc hidden" data-lang="en">For small and medium clinics</div>
+        <ul class="price-features">
+          <li class="price-feature" data-lang="uz">20 ta doktor</li>
+          <li class="price-feature hidden" data-lang="en">20 doctors</li>
+          <li class="price-feature" data-lang="uz">500 ta bemor</li>
+          <li class="price-feature hidden" data-lang="en">500 patients</li>
+          <li class="price-feature" data-lang="uz">To'liq AI integratsiya</li>
+          <li class="price-feature hidden" data-lang="en">Full AI integration</li>
+          <li class="price-feature" data-lang="uz">Hisobotlar eksport</li>
+          <li class="price-feature hidden" data-lang="en">Report export</li>
+          <li class="price-feature" data-lang="uz">Priority support</li>
+          <li class="price-feature hidden" data-lang="en">Priority support</li>
+        </ul>
+        <button class="price-btn white" data-lang="uz">Tanlash</button>
+        <button class="price-btn white hidden" data-lang="en">Choose plan</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name" data-lang="uz">Enterprise</div>
+        <div class="price-name hidden" data-lang="en">Enterprise</div>
+        <div class="price-amount" data-lang="uz">Kelishuv<span></span></div>
+        <div class="price-amount hidden" data-lang="en">Custom<span></span></div>
+        <div class="price-desc" data-lang="uz">Yirik klinikalar va shifoxonalar</div>
+        <div class="price-desc hidden" data-lang="en">Large clinics and hospitals</div>
+        <ul class="price-features">
+          <li class="price-feature" data-lang="uz">Cheksiz doktorlar</li>
+          <li class="price-feature hidden" data-lang="en">Unlimited doctors</li>
+          <li class="price-feature" data-lang="uz">Cheksiz bemorlar</li>
+          <li class="price-feature hidden" data-lang="en">Unlimited patients</li>
+          <li class="price-feature" data-lang="uz">On-premise o'rnatish</li>
+          <li class="price-feature hidden" data-lang="en">On-premise deployment</li>
+          <li class="price-feature" data-lang="uz">SLA kafolat</li>
+          <li class="price-feature hidden" data-lang="en">SLA guarantee</li>
+          <li class="price-feature" data-lang="uz">Maxsus integratsiyalar</li>
+          <li class="price-feature hidden" data-lang="en">Custom integrations</li>
+        </ul>
+        <button class="price-btn outline" data-lang="uz">Bog'lanish</button>
+        <button class="price-btn outline hidden" data-lang="en">Contact us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="animate">
+  <div class="section-inner">
+    <div class="section-tag" data-lang="uz">Fikrlar</div>
+    <div class="section-tag hidden" data-lang="en">Testimonials</div>
+    <h2 class="section-title" data-lang="uz">Foydalanuvchilar nima deydi</h2>
+    <h2 class="section-title hidden" data-lang="en">What users are saying</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text" data-lang="uz">"Ota-onalardan kunlik hisobotlar olish va AI tahlilni ko'rish — vaqtimni ikki barobar tejaydi. Ajoyib platforma!"</p>
+        <p class="test-text hidden" data-lang="en">"Getting daily reports from parents and seeing AI analysis saves me twice the time. Amazing platform!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#dbeafe">👨‍⚕️</div>
+          <div>
+            <div class="test-name">Dr. Alisher Karimov</div>
+            <div class="test-role" data-lang="uz">Logoped, Toshkent</div>
+            <div class="test-role hidden" data-lang="en">Speech therapist, Tashkent</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text" data-lang="uz">"Bolam o'yinlarni juda yaxshi ko'radi! Har kuni o'z xohishi bilan o'ynaydi. Rivojlanish grafigini ko'rish esa menga kuch beradi."</p>
+        <p class="test-text hidden" data-lang="en">"My child loves the games! Plays willingly every day. Seeing the progress chart gives me so much motivation."</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#dcfce7">👩</div>
+          <div>
+            <div class="test-name">Malika Yusupova</div>
+            <div class="test-role" data-lang="uz">Ota-ona, Samarqand</div>
+            <div class="test-role hidden" data-lang="en">Parent, Samarkand</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text" data-lang="uz">"AI chatbot tunda ham javob beradi. Doktorni bezovta qilmasdan savollarimga javob topaman. Bu juda qulay!"</p>
+        <p class="test-text hidden" data-lang="en">"The AI chatbot answers even at night. I can find answers without bothering the doctor. So convenient!"</p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:#fef9c3">👨</div>
+          <div>
+            <div class="test-name">Jasur Toshmatov</div>
+            <div class="test-role" data-lang="uz">Ota-ona, Buxoro</div>
+            <div class="test-role hidden" data-lang="en">Parent, Bukhara</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section animate">
+  <h2 data-lang="uz">Bugun boshlang — bepul</h2>
+  <h2 class="hidden" data-lang="en">Start today — for free</h2>
+  <p data-lang="uz">30 kunlik bepul sinov. Kredit karta talab etilmaydi. Istalgan vaqt bekor qilish mumkin.</p>
+  <p class="hidden" data-lang="en">30-day free trial. No credit card required. Cancel anytime.</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="email@klinika.uz"/>
+    <button class="cta-submit" onclick="window.open('https://neurocere-mvp.vercel.app','_blank')">
+      <span data-lang="uz">Boshlash →</span>
+      <span class="hidden" data-lang="en">Get started →</span>
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#">
+          <div class="logo-icon">🧠</div>
+          <span class="logo-text" style="color:white">NeuroCare</span>
+        </a>
+        <p data-lang="uz">Bolalar neyrorivoj platformasi. O'zbekiston va MDH mamlakatlaridagi klinikalarga xizmat ko'rsatamiz.</p>
+        <p class="hidden" data-lang="en">Children's neurodevelopment platform serving clinics across Uzbekistan and CIS countries.</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-lang="uz">Mahsulot</h5>
+        <h5 class="hidden" data-lang="en">Product</h5>
+        <a href="#product" data-lang="uz">Ilovalar</a>
+        <a href="#product" class="hidden" data-lang="en">Apps</a>
+        <a href="#pricing" data-lang="uz">Narxlar</a>
+        <a href="#pricing" class="hidden" data-lang="en">Pricing</a>
+        <a href="https://neurocere-mvp.vercel.app" target="_blank">Demo</a>
+      </div>
+      <div class="footer-col">
+        <h5 data-lang="uz">Kompaniya</h5>
+        <h5 class="hidden" data-lang="en">Company</h5>
+        <a href="#" data-lang="uz">Biz haqimizda</a>
+        <a href="#" class="hidden" data-lang="en">About us</a>
+        <a href="#" data-lang="uz">Jamoa</a>
+        <a href="#" class="hidden" data-lang="en">Team</a>
+        <a href="#" data-lang="uz">Yangiliklar</a>
+        <a href="#" class="hidden" data-lang="en">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h5 data-lang="uz">Aloqa</h5>
+        <h5 class="hidden" data-lang="en">Contact</h5>
+        <a href="mailto:info@neurocare.uz">info@neurocare.uz</a>
+        <a href="tel:+998901234567">+998 90 123 45 67</a>
+        <a href="#" data-lang="uz">Telegram</a>
+        <a href="#" class="hidden" data-lang="en">Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 NeuroCare. <span data-lang="uz">Barcha huquqlar himoyalangan.</span><span class="hidden" data-lang="en">All rights reserved.</span></p>
+      <p style="font-size:13px;color:rgba(255,255,255,0.3)">
+        <span data-lang="uz">Toshkent, O'zbekiston</span>
+        <span class="hidden" data-lang="en">Tashkent, Uzbekistan</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Language toggle
+function setLang(lang) {
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    if (el.getAttribute('data-lang') === lang) {
+      el.classList.remove('hidden')
+    } else {
+      el.classList.add('hidden')
+    }
+  })
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent === lang.toUpperCase())
+  })
+  document.documentElement.lang = lang
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible')
+    }
+  })
+}, { threshold: 0.1 })
+
+document.querySelectorAll('.animate').forEach(el => observer.observe(el))
+
+// Init
+setLang('uz')
+</script>
+</body>
+</html>
